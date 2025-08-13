@@ -1,0 +1,70 @@
+docker
+docker run nome-arquivo |executa o arquivo
+docker stop nome-arquivo | para a execução
+docker ps -a | mostra as imagens dentro do docker
+docker pull nome-imagem |puxa a imagem do docker
+docker run -dti nome-imagem | printa o id
+docker exec -it id_conteiner /bin/bash | executa dentro de um container
+docker ps | mostra os ids dos conteiners
+docker stop id-contener
+exit | sai do conteiner do docker
+docker rm nome-contener
+docker rmi nome-imagem
+mysql -u root -p protocol=tcp
+
+---------------------------------------------------
+[Executando um contêiner]
+docker pull ubuntu
+docker run ubuntu
+docker run ubuntu sleep 10
+docker run ubuntu sleep 1500
+docker stop [id]
+docker run --help
+docker run -it ubuntu
+[Executando aplicações no contêiner]
+docker run -dti  ubuntu 
+docker exec -it [id ou nome]  /bin/bash
+[Excluindo e nomeando contêineres]
+docker stop [id]
+docker rm [id]
+docker rmi [imagem]
+docker run -dti --name Ubuntu-A ubuntu
+[Copiando arquivos para o contêiner]
+docker exec -ti Ubuntu-A /bin/bash
+docker exec Ubuntu-A mkdir /destino/
+docker exec Ubuntu-A mkdir ls -l /
+nano Arquivo.txt
+docker cp arquivo.txt Ubuntu-A:/aula/
+[Copiando arquivos do container]
+docker cp Ubuntu-A:/destino/Meuzip.zip  Zipcopia.zip
+[Criando um contêiner do Mysql]
+docker cp Ubuntu-A:/destino/Meuzip.zip  Zipcopia.zip
+Acessando um container externamente
+# docker pull mysql
+# docker run -e MYSQL_ROOT_PASSWORD=Senha123 --name mysql-A -d -p 3306:3306 mysql
+
+# docker exec -it mysql-A bash
+
+# mysql -u root -p --protocol=tcp
+
+
+CREATE DATABASE aula;
+show databases;
+
+# docker inspect mysql-A
+
+# mysql -u root -p --protocol=tcp
+[Limitando a memória]
+# docker stats php-A
+
+#docker update php-A -m 128M --cpus 0.2
+
+# docker run --name ubuntu-C -dti -m 128M --cpus 0.2 ubuntu
+
+apt update && apt install stress
+stress --cpu 1 --vm-bytes 50m --vm 1 --vm-bytes 50m
+[Redes]
+apt-get install iputils-ping
+docker network create minha-rede
+docker run -dit --name Ubuntu-B --network minha-rede  ubuntu
+
